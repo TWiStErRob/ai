@@ -166,16 +166,19 @@ Use the supplied link as `URL` only when:
 This is a numeric GBP property.
 
 Rules:
-- clearly free → `0`
-- clear standard/headline price → numeric GBP amount
+- use the actual amount paid when known; retain shared totals unless the user requests a per-person amount.
+- clearly free → `0`; a zero-value redemption or admission stub alone does not establish this.
+- otherwise use a clear standard/headline price → numeric GBP amount
 - meaningful "from" price may be used when that is how the experience is sold
-- convert non-GBP price to GBP, round to nearest whole pound; price is informative only.
+- convert non-GBP price to GBP using an approximate rate appropriate to the price's date, round to nearest whole pound; price is informative only.
 - When the exact price is unavailable for a multi-priced event, estimate a mid-range ticket and disclose the assumption.
+- count a package total only once; leave component prices blank unless their amounts or allocation are supported.
 
 Do not guess when:
 - it is donation-based without a normal amount
 - only membership pricing is shown
 
+Store the amount in `Price` rather than duplicating bill totals or itemisations in the page body.
 If left blank, mention useful pricing details in the final response.
 
 #### `Status`
