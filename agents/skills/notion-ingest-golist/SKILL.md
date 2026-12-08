@@ -389,6 +389,9 @@ Use this directional relation for confirmed parent-child relationships.
 - These are reciprocal properties, setting one will automatically set the other: `Parent.Schedule = Child` ≡ `Child.Part of = Parent`.
 - Use `Schedule` to list separately bookable/attendable events.
 - Each individual entry points to its parent through `Part of` property.
+- For an activity, attraction or restaurant within a trip, reuse the relevant existing City break as a `Part of` parent, alongside its `Trip` and `Place` relations.
+- Match the trip, location and dates before linking; do not infer a parent solely from a shared city name.
+- Do not create a City break merely to fill this relation; create one only when the user has requested or authorised it.
 - Preserve existing unrelated relations
 - Avoid duplicates and self-links.
 
