@@ -194,6 +194,11 @@ not merely because a booking was made (`Planned`).
 
 If users asks for Google Calendar event too, set it to Planning, and mark calendar event as Tentative.
 
+#### `Status Update`
+Use only to explain why `Status` is `Dismissed` or `Could not go`.
+Leave it empty on new entries with other statuses. Keep visit details, evidence and ordinary notes out of this field.
+Preserve existing content unless the user asks to change or clear it.
+
 ### Where?
 
 `Area` is a broad location for grouping. `Place` is a relation to the Places database. `Location` is the detailed venue/location text.
