@@ -423,13 +423,13 @@ Do not genearte an artificial attachment, only from official sources.
 Personal/planning fields: do not infer. These fields describe the user's plans/history, not public event facts.
 
 #### `Attendees`
-Only set people the user explicitly says are attending or planned to attend.
-Do not infer attendees from `Idea of`.
+Include the user and every named companion when the user says they are going with someone. Preserve other existing attendees and avoid duplicates.
+Only add people whose attendance or plans are supported. Do not infer attendees from `Idea of`.
 
 #### `Tickets`
-Only actual user ticket files/artifacts belong here.
-QR code as image file attachment or PDF. A link to external page showing actual ticket. Multiple is fine.
-A public ticket-sales URL does not belong in `Tickets`.
+Attach the original ticket PDFs and barcode images when available, including images embedded in a booking email. Use a direct link that opens the actual ticket if a downloadable file is unavailable.
+Keep a confirmed booking `Planned` while ticket delivery is pending. Leave `Tickets` empty until there is a ticket to attach.
+With Notion MCP `update_page` / `update_properties`, set `Tickets` to an array of uploaded file references (`{"type":"file_upload","file_upload":{"id":"…"}}`) or direct ticket URL strings.
 
 #### `Trip`
 Only relate when the conversation or reliable records link the experience to an existing trip.
