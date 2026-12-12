@@ -1,0 +1,4 @@
+interface:
+  display_name: "Notion Attachments"
+  short_description: "Manage links and files in Notion properties"
+  default_prompt: "Use $notion-attachments to update a Notion Files & media property."
