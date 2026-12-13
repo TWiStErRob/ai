@@ -1,0 +1,4 @@
+interface:
+  display_name: "Notion"
+  short_description: "Work with Notion pages, databases, and properties"
+  default_prompt: "Use $notion to work with Notion through the connector."

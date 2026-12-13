@@ -1,9 +1,11 @@
 ---
-name: notion-attachments
-description: Add, replace, or preserve external links and uploaded files in Notion database Files & media properties using the Notion connector.
+name: notion
+description: Work with Notion pages, databases, and properties through the Notion connector. Includes reusable techniques for Files & media properties.
 ---
 
-# Notion attachments
+# Notion
+
+## Files & media properties
 
 Use `notion-update-page` with `command: "update_properties"`. In the Files & media array, pass an external link as a plain HTTPS URL string. Mix URL strings with completed `file_upload` objects when the property needs both links and uploaded files.
 
