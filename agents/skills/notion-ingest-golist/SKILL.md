@@ -427,11 +427,15 @@ Personal/planning fields: do not infer. These fields describe the user's plans/h
 
 #### `Attendees`
 Only set people the user explicitly says are attending or planned to attend.
+Include the user and every named companion when the user says they are going with someone.
+Preserve other existing attendees and avoid duplicates.
 Do not infer attendees from `Idea of`.
 
 #### `Tickets`
 Only actual user ticket files/artifacts belong here.
-QR code as image file attachment or PDF. A link to external page showing actual ticket. Multiple is fine.
+Attach the original ticket PDFs and barcode images when available, including QR images embedded in a booking email.
+As a backup when available, add a link to an external page or booking email, showing actual ticket.
+When there are multiple attendees or parts, multiple attachments are fine.
 A public ticket-sales URL does not belong in `Tickets`.
 
 #### `Trip`
