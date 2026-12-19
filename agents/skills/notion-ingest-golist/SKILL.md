@@ -423,8 +423,10 @@ Do not genearte an artificial attachment, only from official sources.
 Personal/planning fields: do not infer. These fields describe the user's plans/history, not public event facts.
 
 #### `Attendees`
-Include the user and every named companion when the user says they are going with someone. Preserve other existing attendees and avoid duplicates.
-Only add people whose attendance or plans are supported. Do not infer attendees from `Idea of`.
+Only set people the user explicitly says are attending or planned to attend.
+Include the user and every named companion when the user says they are going with someone.
+Preserve other existing attendees and avoid duplicates.
+Do not infer attendees from `Idea of`.
 
 #### `Tickets`
 Attach the original ticket PDFs and barcode images when available, including images embedded in a booking email. Use a direct link that opens the actual ticket if a downloadable file is unavailable.
