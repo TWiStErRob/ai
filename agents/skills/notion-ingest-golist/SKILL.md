@@ -429,9 +429,11 @@ Preserve other existing attendees and avoid duplicates.
 Do not infer attendees from `Idea of`.
 
 #### `Tickets`
-Attach the original ticket PDFs and barcode images when available, including images embedded in a booking email. Use a direct link that opens the actual ticket if a downloadable file is unavailable.
-Keep a confirmed booking `Planned` while ticket delivery is pending. Leave `Tickets` empty until there is a ticket to attach.
-With Notion MCP `update_page` / `update_properties`, set `Tickets` to an array of uploaded file references (`{"type":"file_upload","file_upload":{"id":"…"}}`) or direct ticket URL strings.
+Only actual user ticket files/artifacts belong here.
+Attach the original ticket PDFs and barcode images when available, including QR images embedded in a booking email.
+As a backup when available, add a link to an external page or booking email, showing actual ticket.
+When there are multiple attendees or parts, multiple attachments are fine.
+A public ticket-sales URL does not belong in `Tickets`.
 
 #### `Trip`
 Only relate when the conversation or reliable records link the experience to an existing trip.
