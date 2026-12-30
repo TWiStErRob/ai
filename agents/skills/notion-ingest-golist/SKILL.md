@@ -243,7 +243,7 @@ Do not label information source in this field, only physical location is relevan
 
 ### When?
 - `Availability` is when it is possible to visit.
-- `Hours` breaks down what times during the `Availability` window it's possible to go.
+- `Hours` gives the readable schedule within `Availability`, including the programme for a fixed event.
 - `Length` describes what's the expected time spent at the venue
 - `Visit` records a specific planned or actual attendance, not public event availability.
 - Prefer date-only `Availability` plus `Hours` for normal event schedules.
@@ -259,14 +259,14 @@ For indefinitely open attraction, set the end date to the rolling booking-horizo
 
 Examples:
 - a one-day festival → that event date
-- a single show/performance → time range on the day with stand and end times.
+- a single show/performance → its known datetime window, including the next date if it ends after midnight
 - a theatre production → first-to-last run dates
 - a long-running exhibition → opening date through known closing date
 
 Prefer date-only values for event run dates, even for a one-day event.
 For one-day events, don't use a date range, just a date.
 For events with opening hours and flexible visit times do not put hours into `Availability` when `Hours` can represent them.
-When there is only one fixed performance/session, store its exact local start datetime in `Availability`; do not duplicate that start time in `Hours`.
+When there is only one fixed performance/session, use local datetimes in `Availability` for the overall event window. Use the doors or entry time as the start when known, otherwise use the performance/session start. Include the finish when known.
 
 Date/time rules
 - Preserve the event's local timezone.
@@ -279,7 +279,8 @@ If opening/starting times are not clearly listed, research using the live bookin
 Do not extrapolate public hours from a personal booking.
 Notice patterns and break it down by days.
 For scheduled performance-like events with multiple selectable performances/sessions, put the starting time(s) only; `Length` implies end time.
-For a single fixed performance/session, leave `Hours` empty, because `Availability` records the exact timings.
+For a single fixed performance/session, include the doors or entry time and the show or session start in `Hours` when known. Add published programme milestones or closing times, such as a midnight countdown, bar close, or end of dancing. Repeat times from `Availability` when needed to make the schedule readable on its own.
+Example: `Doors 18:00, show 19:00, midnight countdown, dancing until 01:00`.
 For weekday names use Mon/Tue/Wed/Thu/Fri/Sat/Sun/Bank (Bank is Bank Holidays)
 Always use 24 hour clock. Omit :00 in time ranges, but include when it's just a starting time.
 
@@ -453,7 +454,7 @@ Confirm all of the following:
 - A duplicate search was performed.
 - The current Go-list schema was fetched.
 - `Availability` and `Visit` were not conflated; dates and course ranges were reconciled with their sources.
-- `Hours` contains event/opening hours when known, except for a single fixed performance/session whose start datetime is stored in `Availability`.
+- `Hours` contains known opening hours or the event schedule. For a fixed event, check that known doors, show start, and programme milestones are recorded.
 - `Length` was researched and stored when a reliable duration is available.
 - Surprising restrictions or conflicting schedules were checked against current booking evidence and dated sources where available.
 - `Location` is as precise as the evidence permits, while `Place` uses an existing broader relation.
