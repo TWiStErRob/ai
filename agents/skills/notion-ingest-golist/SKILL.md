@@ -171,7 +171,9 @@ Rules:
 - meaningful "from" price may be used when that is how the experience is sold
 - convert non-GBP price to GBP using an approximate rate appropriate to the price's date, round to nearest whole pound; price is informative only.
 - When the exact price is unavailable for a multi-priced event, estimate a mid-range ticket and disclose the assumption.
-- For shared bookings, like restaurants, use the actual amount paid when known; retain shared totals unless the user requests a per-person amount, clarify rather than assume.
+- For tickets or admissions sold per person, store the booked unit price for one person even if a single payment covers multiple tickets. If a line item gives only the subtotal for identical tickets, divide that subtotal by the quantity. For example, two £40 tickets paid together go in `Price` as £40.
+- For an indivisible shared charge, such as a single restaurant bill or a private hire priced per group, store the actual total paid when known. Split it only if the user asks for a per-person amount.
+- If a booking combines different ticket prices or includes separate shared extras, use the identifiable per-person ticket price for the user. If it cannot be established, ask before using the booking total.
 
 Do not guess when:
 - it is donation-based without a normal amount
